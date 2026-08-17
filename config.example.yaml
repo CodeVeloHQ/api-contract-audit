@@ -1,0 +1,14 @@
+version: 1
+spec: ./openapi.example.yaml
+base_url: https://example.com/api/
+allow_mutating_methods: false
+
+operations:
+  - name: Service health
+    path: /health
+    method: GET
+    expected_statuses: [200]
+
+settings:
+  output_directory: reports
+  timeout_ms: 10000

@@ -1,0 +1,19 @@
+name: API contract audit
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: CodeVeloHQ/api-contract-audit@v0
+        with:
+          config: api-contract-audit.yaml
+          baseline-spec: openapi.baseline.yaml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-contract-report
+          path: reports/

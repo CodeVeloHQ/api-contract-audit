@@ -1,0 +1,27 @@
+name: CodeVelo API Contract Audit
+description: Validate live API responses and detect breaking OpenAPI changes.
+inputs:
+  config:
+    description: Path to the audit configuration.
+    required: true
+    default: api-contract-audit.yaml
+  baseline-spec:
+    description: Optional baseline OpenAPI document.
+    required: false
+  output:
+    description: Report output directory.
+    required: false
+    default: reports
+runs:
+  using: docker
+  image: Dockerfile
+  args:
+    - --config
+    - ${{ github.workspace }}/${{ inputs.config }}
+    - --baseline-spec
+    - ${{ inputs.baseline-spec }}
+    - --output
+    - ${{ github.workspace }}/${{ inputs.output }}
+branding:
+  icon: git-merge
+  color: blue
